@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Prestataire</title>
+    <link rel="stylesheet" href="fiche.css">
+    <link href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" rel="stylesheet">
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="#">SERVIGO</a>
+            </div>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="fiche-prestataire">
+        <!-- Section principale -->
+        <div class="main-info">
+            <!-- Photo du prestataire -->
+            <div class="photo-section">
+                <img id="profile-image" alt="Photo du prestataire">
+            </div>
+
+            <!-- Détails du prestataire -->
+            <div class="details-section">
+                <h1 id="profile-name"></h1>
+                <p id="profile-service"></p>
+                <p id="profile-location"><i class="fas fa-map-marker-alt"></i> Localisation : Paris</p>
+                <h2 id="profile-price"></h2>
+
+                <!-- Faire une offre -->
+                <div class="offer-section">
+                    <input type="number" id="offer-price" placeholder="Faire une offre (€)" min="1">
+                    <button id="submit-offer">Envoyer l'offre</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section des avis -->
+        <section class="reviews">
+            <h2>Avis sur ce prestataire</h2>
+            <div id="reviews-list">
+                <!-- Les avis seront ajoutés ici dynamiquement -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Servigo. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Récupérer les données depuis l'URL
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name');
+        const image = params.get('image');
+        const service = params.get('service');
+        const price = params.get('price');
+
+        // Mettre à jour les informations du prestataire
+        document.getElementById('profile-name').textContent = name;
+        document.getElementById('profile-image').src = image;
+        document.getElementById('profile-service').textContent = service;
+        document.getElementById('profile-price').textContent = `${price}€/h`;
+
+        // Exemple d'avis (peut être connecté à une base de données)
+        const reviews = [
+            { name: "Alice Dupont", comment: "Très professionnel, je recommande !", rating: 5 },
+            { name: "Jean Martin", comment: "Ponctuel et efficace, merci !", rating: 4 },
+            { name: "Claire Legrand", comment: "Un peu cher, mais travail impeccable.", rating: 4 },
+        ];
+
+        // Afficher les avis
+        const reviewsList = document.getElementById('reviews-list');
+        reviews.forEach(review => {
+            const reviewElement = document.createElement('div');
+            reviewElement.className = 'review';
+            reviewElement.innerHTML = `
+                <h4>${review.name} <span class="stars">${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}</span></h4>
+                <p>${review.comment}</p>
+            `;
+            reviewsList.appendChild(reviewElement);
+        });
+
+        // Gérer le bouton "Faire une Offre"
+        document.getElementById('submit-offer').addEventListener('click', () => {
+            const offerPrice = document.getElementById('offer-price').value;
+            if (offerPrice && offerPrice > 0) {
+                alert(`Votre offre de ${offerPrice}€ a été envoyée à ${name}.`);
+            } else {
+                alert('Veuillez entrer un prix valide.');
+            }
+        });
+    </script>
+</body>
+</html>

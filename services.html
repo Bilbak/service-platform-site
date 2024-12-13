@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Servigo</title>
+    <link rel="stylesheet" href="services.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+
+</head>
+<body>
+    <!-- Navbar de la page principale -->
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="#">SERVIGO</a>
+            </div>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Comment ça marche</a></li>
+                <li><a href="#">À propos</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Section principale -->
+    <main class="services-page">
+        <!-- Barre latérale pour les filtres -->
+        <aside class="filters">
+            <h2>Filtres</h2>
+        
+            <!-- Type de service -->
+            <div class="filter-group">
+                <h3>Type de service</h3>
+                <ul>
+                    <li><input type="checkbox" id="menage" name="menage"> <label for="menage">Ménage</label></li>
+                    <li><input type="checkbox" id="bricolage" name="bricolage"> <label for="bricolage">Bricolage</label></li>
+                    <li><input type="checkbox" id="jardinage" name="jardinage"> <label for="jardinage">Jardinage</label></li>
+                </ul>
+            </div>
+        
+            <!-- Disponibilité -->
+            <div class="filter-group">
+                <h3>Disponibilité</h3>
+                <ul>
+                    <li><input type="checkbox" id="jour" name="jour"> <label for="jour">Jour</label></li>
+                    <li><input type="checkbox" id="soir" name="soir"> <label for="soir">Soir</label></li>
+                    <li><input type="checkbox" id="weekend" name="weekend"> <label for="weekend">Week-end</label></li>
+                </ul>
+            </div>
+        
+            <!-- Évaluation -->
+            <div class="filter-group">
+                <h3>Évaluation minimale</h3>
+                <select id="evaluation">
+                    <option value="0">Toutes</option>
+                    <option value="3">3 étoiles et plus</option>
+                    <option value="4">4 étoiles et plus</option>
+                    <option value="5">5 étoiles</option>
+                </select>
+            </div>
+        
+            <!-- Expérience -->
+            <div class="filter-group">
+                <h3>Expérience</h3>
+                <select id="experience">
+                    <option value="0">Toutes</option>
+                    <option value="1">1 an et plus</option>
+                    <option value="3">3 ans et plus</option>
+                    <option value="5">5 ans et plus</option>
+                </select>
+            </div>
+        
+            <!-- Langues parlées -->
+            <div class="filter-group">
+                <h3>Langues parlées</h3>
+                <ul>
+                    <li><input type="checkbox" id="francais" name="francais"> <label for="francais">Français</label></li>
+                    <li><input type="checkbox" id="anglais" name="anglais"> <label for="anglais">Anglais</label></li>
+                    <li><input type="checkbox" id="espagnol" name="espagnol"> <label for="espagnol">Espagnol</label></li>
+                </ul>
+            </div>
+        
+            <!-- Certifications -->
+            <div class="filter-group">
+                <h3>Certifications</h3>
+                <ul>
+                    <li><input type="checkbox" id="cert1" name="cert1"> <label for="cert1">Certifié ménage</label></li>
+                    <li><input type="checkbox" id="cert2" name="cert2"> <label for="cert2">Bricoleur agréé</label></li>
+                    <li><input type="checkbox" id="cert3" name="cert3"> <label for="cert3">Jardinier diplômé</label></li>
+                </ul>
+            </div>
+        
+            <!-- Rayon géographique -->
+            <div class="filter-group">
+                <h3>Rayon géographique</h3>
+                <label for="distance">Distance (km) :</label>
+                <input type="range" id="distance" min="1" max="50">
+            </div>
+        
+            <!-- Ordre de tri -->
+            <div class="filter-group">
+                <h3>Ordre de tri</h3>
+                <select id="order">
+                    <option value="relevance">Pertinence</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="rating-desc">Meilleures notes</option>
+                </select>
+            </div>
+        
+            <button class="btn-filter">Appliquer les filtres</button>
+        </aside>
+        
+
+        <!-- Liste des prestataires -->
+        <section class="services-list">
+            <h2>Prestataires disponibles</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="images/prestataire1.jpg" alt="Jean Dupont">
+                    <h3>Jean Dupont</h3>
+                    <p>Ménage - 20€/h</p>
+                    <button onclick="viewProfile('Jean Dupont', 'images/prestataire1.jpg', 'Ménage', 20)">Voir plus</button>
+                </div>
+                <!-- Générer 50 prestataires -->
+                <!-- Exemple d'une carte -->
+                <div class="service-card">
+                    <img src="images/prestataire1.jpg" alt="Jean Dupont">
+                    <h3>Jean Dupont</h3>
+                    <p>Ménage - 20€/h</p>
+                    <button>Voir plus</button>
+                </div>
+                <div class="service-card">
+                    <img src="images/prestataire2.jpg" alt="Marie Martin">
+                    <h3>Marie Martin</h3>
+                    <p>Bricolage - 25€/h</p>
+                    <button>Voir plus</button>
+                </div>
+                <!-- Répéter les cartes -->
+                <!-- Ajoute un script JS pour générer les prestataires -->
+            </div>
+        </section>
+    </main>
+    <script>
+      const prestataires = Array.from({ length: 50 }, (_, i) => ({
+        name: `Prestataire ${i + 1}`,
+        service: i % 3 === 0 ? "Ménage" : i % 3 === 1 ? "Bricolage" : "Jardinage",
+        price: Math.floor(Math.random() * 30) + 10,
+        image: `images/prestataire${(i % 3) + 1}.jpg`,
+    }));
+
+    const servicesGrid = document.querySelector(".services-grid");
+
+    prestataires.forEach(prestataire => {
+        const card = document.createElement("div");
+        card.className = "service-card";
+        card.innerHTML = `
+            <img src="${prestataire.image}" alt="${prestataire.name}">
+            <h3>${prestataire.name}</h3>
+            <p>${prestataire.service} - ${prestataire.price}€/h</p>
+            <button onclick="viewProfile('${prestataire.name}', '${prestataire.image}', '${prestataire.service}', ${prestataire.price})">Voir plus</button>
+        `;
+        servicesGrid.appendChild(card);
+    });
+
+          // Initialisation de la carte
+    const map = L.map('map').setView([48.8566, 2.3522], 12); // Coordonnées de Paris
+
+// Ajouter une couche de tuiles (tiles) à la carte
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+// Marqueur initial
+const marker = L.marker([48.8566, 2.3522]).addTo(map);
+
+// Exemple : Détection de localisation
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition((position) => {
+        const { latitude, longitude } = position.coords;
+        map.setView([latitude, longitude], 13);
+        marker.setLatLng([latitude, longitude]);
+    });
+}
+
+const filters = {
+        service: [],
+        availability: [],
+        minRating: 0,
+        experience: 0,
+        languages: [],
+        certifications: [],
+        distance: 50,
+        order: "relevance",
+    };
+
+    // Gestion des nouveaux filtres
+    document.querySelector("#evaluation").addEventListener("change", (e) => {
+        filters.minRating = parseInt(e.target.value, 10);
+        renderPrestataires();
+    });
+
+    document.querySelector("#experience").addEventListener("change", (e) => {
+        filters.experience = parseInt(e.target.value, 10);
+        renderPrestataires();
+    });
+
+    document.querySelector("#distance").addEventListener("input", (e) => {
+        filters.distance = parseInt(e.target.value, 10);
+        renderPrestataires();
+    });
+
+    document.querySelector("#order").addEventListener("change", (e) => {
+        filters.order = e.target.value;
+        renderPrestataires();
+    });
+
+    document.querySelectorAll("input[type=checkbox]").forEach((checkbox) => {
+        checkbox.addEventListener("change", (e) => {
+            const category = e.target.name;
+            if (e.target.checked) filters[category].push(e.target.id);
+            else filters[category] = filters[category].filter((id) => id !== e.target.id);
+            renderPrestataires();
+        });
+    });
+
+    renderPrestataires();
+
+    
+    </script>
+    
+</body>
+</html>

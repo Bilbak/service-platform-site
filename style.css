@@ -1,0 +1,589 @@
+/* Global styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+}
+
+
+/* Navigation bar */
+header {
+    background: linear-gradient(to right, #004794, #0078FA);
+    color: #fff;
+    padding: 15px 0;
+}
+.logo a{
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 0 auto;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-right: 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1em;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.login-signup a {
+    margin-left: 15px;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.btn-signup {
+    background-color: #28a745;
+}
+
+.btn-signup:hover {
+    background-color: #218838;
+}
+
+/* Hero section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px;
+    background: linear-gradient(to right, #004794, #0078FA);
+}
+
+/* Section Hero avec centrage du contenu */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 80vh;
+    background: linear-gradient(to right, #004794, #0078FA);
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 2.5em;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+/* Barre de recherche */
+.search-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.search-bar input[type="text"] {
+    padding: 10px;
+    width: 300px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+}
+
+.search-bar button {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-left: 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.search-bar button:hover {
+    background-color: #218838;
+}
+
+/* Section Hero ajustée pour permettre à la navbar de services d'être à l'intersection */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 80vh;  /* Hauteur ajustée pour que la navbar arrive en bas */
+    background: linear-gradient(to right, #004794, #0078FA);
+    text-align: center;
+    position: relative;
+    padding-bottom: 50px;  /* Pour donner de l'espace à la navbar en bas */
+}
+
+/* Navbar des services positionnée à l'intersection */
+.services-navbar {
+    position: absolute;
+    bottom: -30px;  /* Déplace la navbar en dessous de la section hero */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 15px 40px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.services-navbar ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+.services-navbar ul li {
+    margin: 0 20px;
+}
+
+.services-navbar ul li a {
+    text-decoration: none;
+    color: grey;
+    font-size: 1.1em;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.services-navbar ul li a:hover {
+    background-color: #f0f0f0;
+    color: #004794;
+}
+
+/* Ajustement des sections pour que la suivante ne cache pas la navbar */
+.services {
+    padding-top: 100px;  /* Ajoute de l'espace pour ne pas cacher la navbar */
+}
+
+
+
+.btn-primary {
+    background-color: #007BFF;
+    color: #fff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Services section */
+.services {
+    text-align: center;
+    padding: 50px;
+    background-color: #fff;
+}
+
+.services h2 {
+    font-size: 2.2em;
+    margin-bottom: 20px;
+}
+
+.services-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.service-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: scale(1.05);
+}
+
+.service-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.service-card h3 {
+    font-size: 1.5em;
+    margin: 10px 0;
+}
+
+.service-card p {
+    color: #777;
+}
+
+/* Styles du pop-up */
+.popup-overlay {
+    display: none; /* Masqué par défaut */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.popup-content h2 {
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+.popup-form .form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.popup-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.popup-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.popup-form .btn-submit {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.popup-form .btn-submit:hover {
+    background-color: #218838;
+}
+
+.close-popup {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5em;
+    color: #333;
+    cursor: pointer;
+}
+/* Styles du pop-up */
+.popup-overlay {
+    display: none; /* Masqué par défaut */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.popup-content h2 {
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+.popup-form .form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.popup-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.popup-form input,
+.popup-form .radio-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.radio-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.radio-group label {
+    margin-left: 10px;
+    margin-right: 20px;
+}
+
+.popup-form .btn-submit {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.popup-form .btn-submit:hover {
+    background-color: #218838;
+}
+
+.close-popup {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5em;
+    color: #333;
+    cursor: pointer;
+}
+/* Petits écrans (tablettes) */
+@media (max-width: 768px) {
+    .hero {
+        height: auto;
+        padding: 30px;
+    }
+
+    .search-bar input[type="text"] {
+        width: 90%;
+    }
+
+    .services-navbar {
+        flex-direction: column; /* Réorganise en colonne */
+        padding: 10px 20px;
+    }
+
+    .services-navbar ul {
+        flex-wrap: wrap;
+    }
+}
+
+/* Très petits écrans (téléphones) */
+@media (max-width: 480px) {
+    nav ul {
+        flex-direction: column; /* Affiche les liens verticalement */
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 1.5em; /* Réduit la taille du titre */
+    }
+
+    .search-bar input[type="text"], .search-bar button {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .service-card, .prestataire-card {
+        flex: 1 1 100%; /* Les cartes occupent toute la largeur */
+        max-width: none;
+    }
+}
+
+
+
+
+/* How it works section */
+.how-it-works {
+    background-color: #f8f9fa;
+    padding: 50px;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    font-size: 2.2em;
+    margin-bottom: 30px;
+}
+
+.steps {
+    display: flex;
+    justify-content: space-around;
+}
+
+.step {
+    max-width: 30%;
+}
+
+.step h3 {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: #555;
+}
+
+/* Section Prestataires */
+.prestataires {
+    padding: 50px 0;
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+.prestataires h2 {
+    font-size: 2.2em;
+    margin-bottom: 30px;
+}
+
+.prestataires-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Permet aux cartes de se réorganiser sur plusieurs lignes */
+}
+
+.prestataire-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 250px; /* Largeur des cartes */
+    transition: transform 0.3s ease;
+}
+
+.prestataire-card:hover {
+    transform: scale(1.05);
+}
+
+.prestataire-card img {
+    width: 100%;
+    border-radius: 10px;
+    height: auto;
+}
+
+.prestataire-card h3 {
+    font-size: 1.5em;
+    margin: 10px 0;
+}
+
+.prestataire-card p {
+    color: #777;
+}
+
+.rating {
+    color: #FFD700; /* Couleur dorée pour les étoiles */
+}
+
+.rating i {
+    margin: 0 2px; /* Espacement entre les étoiles */
+}
+.prestataire-card p {
+    color: #777;
+    display: flex;
+    align-items: center; /* Pour aligner les étoiles et le texte sur la même ligne */
+}
+
+.rating-stars {
+    display: flex; /* Affiche les étoiles côte à côte */
+    margin-left: 5px; /* Ajoute un petit espace entre la note et les étoiles */
+}
+
+
+/* Footer */
+footer {
+    background-color: #343a40;
+    color: #fff;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-content {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-content div {
+    max-width: 30%;
+}
+
+.footer-content h4 {
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.footer-content p,
+.footer-content ul,
+.footer-content a {
+    color: #ccc;
+}
+
+.footer-content ul {
+    list-style: none;
+}
+
+.footer-content ul li {
+    margin-bottom: 10px;
+}
+
+.footer-content a {
+    text-decoration: none;
+}
+
+.footer-content a:hover {
+    color: #fff;
+}
+
+.socials a {
+    display: inline-block;
+    margin-right: 10px;
+}

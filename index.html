@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Service Platform - </title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="#">SERVIGO</a>
+            </div>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="#">Comment ça marche</a></li>
+                <li><a href="#">À propos</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="login-signup">
+                <a href="#">Connexion</a>
+                <a href="#" class="btn-signup">Inscription</a>
+            </div>
+        </nav>
+    </header>
+    <!-- Pop-Up d'inscription -->
+<div id="popup-form" class="popup-overlay">
+    <div class="popup-content">
+        <span class="close-popup">&times;</span>
+        <h2>Connexion</h2>
+        <form class="popup-form">
+            <div class="form-group">
+                <label for="email">Adresse e-mail</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn-submit">Se connecter</button>
+        </form>
+    </div>
+</div>
+<!-- Pop-Up d'inscription -->
+<div id="popup-inscription" class="popup-overlay">
+    <div class="popup-content">
+        <span class="close-popup">&times;</span>
+        <h2>Inscription</h2>
+        <form class="popup-form">
+            <div class="form-group">
+                <label for="nom">Nom</label>
+                <input type="text" id="nom" name="nom" required>
+            </div>
+            <div class="form-group">
+                <label for="prenom">Prénom</label>
+                <input type="text" id="prenom" name="prenom" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Adresse e-mail</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label>Êtes-vous un prestataire ?</label>
+                <div class="radio-group">
+                    <input type="radio" id="prestataire-oui" name="prestataire" value="oui">
+                    <label for="prestataire-oui">Oui</label>
+                    <input type="radio" id="prestataire-non" name="prestataire" value="non" checked>
+                    <label for="prestataire-non">Non</label>
+                </div>
+            </div>
+            <button type="submit" class="btn-submit">S'inscrire</button>
+        </form>
+    </div>
+</div>
+
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Trouvez le professionnel idéal pour vos services à domicile</h1>
+            <form class="search-bar">
+                <input type="text" placeholder="Quel service recherchez-vous ?">
+                <button type="submit">Rechercher</button>
+            </form>
+        </div>
+
+          <!-- Navbar des services -->
+    <div class="services-navbar">
+        <ul>
+            <li><a href="#">Ménage</a></li>
+            <li><a href="#">Bricolage</a></li>
+            <li><a href="#">Jardinage</a></li>
+            <li><a href="#">Plomberie</a></li>
+            <li><a href="#">Électricité</a></li>
+        </ul>
+    </div>
+
+    </section>
+
+    <section class="services">
+        <h2>Nos services populaires</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="images/men.png" alt="Ménage">
+                <h3>Ménage à domicile</h3>
+                <p>Des experts pour rendre votre maison impeccable.</p>
+            </div>
+            <div class="service-card">
+                <img src="images/image.png" alt="Bricolage">
+                <h3>Bricolage</h3>
+                <p>Réparez, installez ou montez vos meubles en un rien de temps.</p>
+            </div>
+            <div class="service-card">
+                <img src="images/jardinnage.png" alt="Jardinage">
+                <h3>Jardinage</h3>
+                <p>Profitez d'un jardin toujours vert et bien entretenu.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>Comment ça marche</h2>
+        <div class="steps">
+            <div class="step">
+                <h3>1. Sélectionnez un service</h3>
+                <p>Choisissez parmi notre large gamme de services adaptés à vos besoins.</p>
+            </div>
+            <div class="step">
+                <h3>2. Réservez en ligne</h3>
+                <p>Remplissez vos informations et choisissez la date et l'heure qui vous conviennent.</p>
+            </div>
+            <div class="step">
+                <h3>3. Profitez du service</h3>
+                <p>Un professionnel se rend chez vous à l'heure convenue pour réaliser la prestation.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="prestataires">
+        <h2>Nos Prestataires les Mieux Notés</h2>
+        <div class="prestataires-grid">
+            <div class="prestataire-card">
+                <img src="images/men.png" alt="Prestataire 1">
+                <h3>Jean Dupont</h3>
+                <p>Ménage</p>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>4.5/5 <span class="rating-stars"> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star-half-alt"></i></span></p>
+            </div>
+            <div class="prestataire-card">
+                <img src="images/image.png" alt="Prestataire 2">
+                <h3>Marie Martin</h3>
+                <p>Bricolage</p>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>5/5 <span class="rating-stars"> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i></span></p>
+            </div>
+            <div class="prestataire-card">
+                <img src="images/jardinnage.png" alt="Prestataire 3">
+                <h3>Lucie Leroy</h3>
+                <p>Jardinage</p>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>4/5 <span class="rating-stars"> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star-half-alt"></i> <i class="fas fa-star-half-alt"></i></span></p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="about">
+                <h4>À propos de nous</h4>
+                <p>Nous connectons des professionnels qualifiés avec des clients qui ont besoin de services à domicile.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                </ul>
+            </div>
+            <div class="socials">
+                <h4>Suivez-nous</h4>
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sélection des éléments
+        const popupOverlay = document.getElementById('popup-form');
+        const closePopup = document.querySelector('.close-popup');
+        const connexionLink = document.querySelector('.login-signup a');
+    
+        // Affiche le pop-up quand "Connexion" est cliqué
+        connexionLink.addEventListener('click', (e) => {
+            e.preventDefault(); // Empêche le comportement par défaut du lien
+            popupOverlay.style.display = 'flex';
+        });
+    
+        // Ferme le pop-up quand l'utilisateur clique sur la croix
+        closePopup.addEventListener('click', () => {
+            popupOverlay.style.display = 'none';
+        });
+    
+        // Ferme le pop-up quand l'utilisateur clique en dehors de la boîte
+        window.addEventListener('click', (e) => {
+            if (e.target === popupOverlay) {
+                popupOverlay.style.display = 'none';
+            }
+        });
+
+         // Sélection des éléments
+    const popupInscription = document.getElementById('popup-inscription');
+    const closeInscriptionPopup = document.querySelector('#popup-inscription .close-popup');
+    const inscriptionLink = document.querySelector('.btn-signup');
+
+    // Affiche le pop-up quand "Inscription" est cliqué
+    inscriptionLink.addEventListener('click', (e) => {
+        e.preventDefault(); // Empêche le comportement par défaut du lien
+        popupInscription.style.display = 'flex';
+    });
+
+    // Ferme le pop-up quand l'utilisateur clique sur la croix
+    closeInscriptionPopup.addEventListener('click', () => {
+        popupInscription.style.display = 'none';
+    });
+
+    // Ferme le pop-up quand l'utilisateur clique en dehors de la boîte
+    window.addEventListener('click', (e) => {
+        if (e.target === popupInscription) {
+            popupInscription.style.display = 'none';
+        }
+    });
+    </script>
+    
+  
+</body>
+</html>
